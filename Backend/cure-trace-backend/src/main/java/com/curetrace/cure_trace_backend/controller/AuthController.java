@@ -1,9 +1,6 @@
 
 package com.curetrace.cure_trace_backend.controller;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +13,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import com.curetrace.cure_trace_backend.dto.UserProfileResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -44,13 +42,13 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-   @GetMapping("/me")
-public ResponseEntity<UserProfileResponse> getCurrentUser(
-        @AuthenticationPrincipal UserDetails userDetails) {
+    @GetMapping("/me")
+    @SecurityRequirement(name = "bearerAuth")
+    public ResponseEntity<UserProfileResponse> getCurrentUser(
+            @AuthenticationPrincipal UserDetails userDetails) {
 
-    UserProfileResponse response =
-            authService.getCurrentUser(userDetails.getUsername());
+        UserProfileResponse response = authService.getCurrentUser(userDetails.getUsername());
 
-    return ResponseEntity.ok(response);
-}
+        return ResponseEntity.ok(response);
+    }
 }

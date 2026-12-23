@@ -1,0 +1,3 @@
+SWAGGER API/ API DESCRIPTION
+http://localhost:8081/v3/api-docs --JSON
+http://localhost:8081/swagger-ui/index.html --UI
