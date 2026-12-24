@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-CureTraceBackendApplication<com.curetrace-cure-trace-backend>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.curetrace.cure_trace_backend.CureTraceBackendApplication",
+            "projectName": "com.curetrace-cure-trace-backend",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

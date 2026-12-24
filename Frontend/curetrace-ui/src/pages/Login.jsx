@@ -6,47 +6,42 @@ import PasswordInput from '../components/PasswordInput.jsx'
 
 export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
-  const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('')
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
-    setErrors({ ...errors, [e.target.name]: '' })
     setStatus('')
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    const found = {}
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) found.email = 'Enter a valid email address.'
-    if (!form.password) found.password = 'Enter your password.'
-    setErrors(found)
-    if (Object.keys(found).length) return
-    // TODO: call the Spring Boot login API here
-    setStatus('Details look good. Login will work once the backend is connected.')
+    setStatus('Logging in...')
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const data = await res.json().catch(() => ({}))
+      setStatus(res.ok ? 'Login successful.' : data.message || `Login failed (error ${res.status}).`)
+    } catch {
+      setStatus('Cannot reach the server.')
+    }
   }
 
   return (
     <AuthLayout title="Welcome back" subtitle="Log in to continue your research.">
-      <form onSubmit={handleSubmit} noValidate>
+      <form onSubmit={handleSubmit}>
         <div className="field">
           <label htmlFor="email">Email</label>
-          <div className={errors.email ? 'input invalid' : 'input'}>
+          <div className="input">
             <Mail size={18} />
-            <input id="email" name="email" type="email" autoComplete="email"
-              placeholder="you@example.com" value={form.email} onChange={handleChange} />
+            <input id="email" name="email" type="email" required placeholder="you@example.com"
+              value={form.email} onChange={handleChange} />
           </div>
-          {errors.email && <small>{errors.email}</small>}
         </div>
-
-        <PasswordInput id="password" label="Password" autoComplete="current-password"
-          placeholder="Enter your password" value={form.password}
-          onChange={handleChange} error={errors.password} />
-
-        <div className="row">
-          <label><input type="checkbox" /> Remember me</label>
-        </div>
-
+        <PasswordInput id="password" label="Password" required placeholder="Enter your password"
+          value={form.password} onChange={handleChange} />
         <button type="submit" className="submit">Log in</button>
         {status && <p className="status" role="status">{status}</p>}
       </form>
