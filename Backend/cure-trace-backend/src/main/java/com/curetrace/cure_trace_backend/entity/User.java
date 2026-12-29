@@ -2,6 +2,7 @@ package com.curetrace.cure_trace_backend.entity;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;

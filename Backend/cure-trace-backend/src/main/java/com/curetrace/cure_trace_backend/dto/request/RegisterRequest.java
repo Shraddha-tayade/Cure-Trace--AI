@@ -1,5 +1,5 @@
 
-package com.curetrace.cure_trace_backend.dto;
+package com.curetrace.cure_trace_backend.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

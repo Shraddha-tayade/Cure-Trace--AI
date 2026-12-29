@@ -1,5 +1,5 @@
 
-package com.curetrace.cure_trace_backend.dto;
+package com.curetrace.cure_trace_backend.dto.response;
 
 import java.util.UUID;
 

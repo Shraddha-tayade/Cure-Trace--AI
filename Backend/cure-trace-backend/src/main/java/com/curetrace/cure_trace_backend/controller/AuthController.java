@@ -4,15 +4,18 @@ package com.curetrace.cure_trace_backend.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.curetrace.cure_trace_backend.dto.LoginRequest;
-import com.curetrace.cure_trace_backend.dto.AuthResponse;
-import com.curetrace.cure_trace_backend.dto.RegisterRequest;
+
 import com.curetrace.cure_trace_backend.service.AuthService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import com.curetrace.cure_trace_backend.dto.UserProfileResponse;
+
+import com.curetrace.cure_trace_backend.dto.request.LoginRequest;
+import com.curetrace.cure_trace_backend.dto.request.RegisterRequest;
+import com.curetrace.cure_trace_backend.dto.response.AuthResponse;
+import com.curetrace.cure_trace_backend.dto.response.UserProfileResponse;
+
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController

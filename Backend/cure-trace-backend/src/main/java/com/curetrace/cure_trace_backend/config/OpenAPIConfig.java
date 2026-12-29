@@ -11,6 +11,9 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 @Configuration
 public class OpenAPIConfig {
 
+
+    //http://localhost:8081/v3/api-docs --JSON
+    //http://localhost:8081/swagger-ui/index.html --UI
     @Bean
     public OpenAPI customOpenAPI() {
 

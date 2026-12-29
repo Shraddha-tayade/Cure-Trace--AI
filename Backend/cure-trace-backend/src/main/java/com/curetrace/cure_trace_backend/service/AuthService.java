@@ -3,19 +3,20 @@ package com.curetrace.cure_trace_backend.service;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import com.curetrace.cure_trace_backend.dto.RegisterRequest;
-import com.curetrace.cure_trace_backend.dto.AuthResponse;
 import com.curetrace.cure_trace_backend.entity.Role;
 import com.curetrace.cure_trace_backend.entity.User;
 import com.curetrace.cure_trace_backend.repository.UserRepository;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import com.curetrace.cure_trace_backend.dto.LoginRequest;
 import com.curetrace.cure_trace_backend.security.JwtService;
 import com.curetrace.cure_trace_backend.exception.EmailAlreadyExistsException;
 import com.curetrace.cure_trace_backend.exception.PasswordMismatchException;
 import lombok.AllArgsConstructor;
-import com.curetrace.cure_trace_backend.dto.UserProfileResponse;
+import com.curetrace.cure_trace_backend.dto.request.LoginRequest;
+import com.curetrace.cure_trace_backend.dto.request.RegisterRequest;
+import com.curetrace.cure_trace_backend.dto.response.AuthResponse;
+import com.curetrace.cure_trace_backend.dto.response.UserProfileResponse;
+
 import lombok.Data;
 
 @Service
